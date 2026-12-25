@@ -12,7 +12,7 @@ A small, cute, cozy, pixel-art nighttime sanctuary built to help university stud
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-e8a2be?style=flat-square&labelColor=291f4f)
 ![Gemini API](https://img.shields.io/badge/AI-Gemini%20(gemini--helium)-96c7a7?style=flat-square&labelColor=291f4f)
 
-> **Important boundary:** PAUSE. is a casual wellbeing and creative break space—**not** a clinical mental health tool. It does not diagnose, track symptoms, offer therapy, or replace professional support.
+> **Important boundary:** PAUSE. is a casual wellbeing and creative break space—**not** a clinical mental health tool. It does not diagnose, track symptoms, offer therapy, or replace professional support. This is built just for fun and help you rewind a little.
 
 *Last published: December 25, 2026.*
 
