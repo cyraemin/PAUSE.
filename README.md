@@ -3,7 +3,7 @@
 > *A little corner of calm in a busy world.*
 
 A small, cute, cozy, pixel-art nighttime sanctuary built to help university students take short, pressure-free breaks from everyday stress and mental fatigue through gentle breathing, creative play, and private gratitude notes. Treat it as your own space.
-
+I built this with a clear motive in my mind to be able to use this myself.
 **Live App:** [https://pause-studio-3534.ai.studio](https://pause-studio-3534.ai.studio)
 
 ![Status: Live](https://img.shields.io/badge/status-live-f6cf70?style=flat-square&labelColor=291f4f)
