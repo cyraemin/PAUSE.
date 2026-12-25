@@ -363,10 +363,11 @@ Because PAUSE. uses an Express backend (`server.ts`) to keep `GEMINI_API_KEY` se
 
 | Area | Method | Verified Result |
 | --- | --- | --- |
-| **TypeScript type check** | `npm run lint` (`tsc --noEmit`) | Passed with 0 errors |
+| **TypeScript type & unused check** | `npm run lint` (`tsc --noEmit`) + `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` | Passed with 0 errors and 0 unused locals/parameters |
 | **Production build** | `npm run build` (`vite build`) | Passed cleanly with zero warnings after replacing `__dirname` with `import.meta.dirname` |
 | **Dependency security audit** | `bun audit` | Passed — 0 vulnerabilities found across 258 packages |
 | **Live backend & Gemini API** | `curl` against `http://localhost:3000` | `GET /api/health` returned `200`, all 3 `/api/ai/*` endpoints returned live `gemini-helium` JSON responses, invalid moods normalized cleanly, `allowWorryContext: false` ignored worry text, malformed JSON returned `400`, unknown `/api/*` returned JSON `404` |
+| **Production offline fallback mode** | `PORT=3098 GEMINI_API_KEY="" NODE_ENV=production node server.ts` | `GET /api/health` returned `{"ok":true,"aiConfigured":false}` and all 3 `/api/ai/*` routes returned `HTTP 200` with `"source":"fallback"` |
 | **Production server (`NODE_ENV=production npm start`)** | Tested in workspace shell | Verified serving built `dist/` static assets and JSON API routes cleanly |
 | **Client bundle secret scan** | `grep` across `dist/` and source | Zero API keys, `GEMINI_API_KEY` references, or `@google/genai` imports in browser bundles |
 | **Offline fallback module** | Direct Node v22 import of `src/lib/fallbacks.ts` | Returned valid recommendation, 4 affirmations, and non-repeating doodle prompts |
