@@ -281,7 +281,7 @@ flowchart LR
 
 ### Step-by-Step Setup
 
-1. **Clone the repository** *(replace `<your-repo-url>` with your actual GitHub URL)*:
+1. **Clone the repository** *https://github.com/cyraemin/PAUSE.*:
    ```bash
    git clone <your-repo-url>
    cd <your-project-folder>
