@@ -1,0 +1,6 @@
+{
+  "name": "PAUSE.",
+  "description": "A cozy pixel-art nighttime sanctuary helping university students take short, pressure-free wellbeing breaks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Cohesive twilight indie-game palette (Spiritfarer + A Short Hike + Coffee Talk) */
+  --color-twilight-950: #130f26;
+  --color-twilight-900: #181330;
+  --color-twilight-850: #20183d;
+  --color-twilight-800: #291f4f;
+  --color-twilight-700: #3c2c6b;
+  --color-twilight-600: #543f87;
+
+  --color-timber-900: #2b1c2a;
+  --color-timber-800: #3b2738;
+  --color-timber-700: #573b49;
+  --color-timber-600: #755059;
+  --color-timber-500: #966b6b;
+
+  --color-cream-100: #fbf2dc;
+  --color-cream-200: #e8d8b7;
+  --color-cream-300: #c7b18e;
+
+  --color-lavender-200: #e7ddfb;
+  --color-lavender-300: #cbbcf6;
+  --color-lavender-400: #9e88dc;
+
+  --color-peach-200: #fad6c2;
+  --color-peach-300: #f5b89a;
+  --color-rose-300: #e8a2be;
+
+  --color-sky-200: #c7e5f7;
+  --color-sky-300: #8ec5eb;
+
+  --color-sage-300: #96c7a7;
+
+  --color-gold-200: #fce8a8;
+  --color-gold-300: #f6cf70;
+  --color-gold-500: #c9923a;
+}
+
+@layer base {
+  html {
+    background-color: #181330;
+    color: #fbf2dc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(245, 184, 154, 0.14) 0%, transparent 52%),
+      radial-gradient(circle at 18% 18%, rgba(158, 136, 220, 0.2) 0%, transparent 45%),
+      radial-gradient(circle at 82% 24%, rgba(232, 162, 190, 0.14) 0%, transparent 42%),
+      linear-gradient(180deg, #16112d 0%, #20183d 48%, #1a1433 100%);
+    background-attachment: fixed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f6cf70;
+    outline-offset: 2px;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.pixel-art {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+/* Handcrafted timber & twilight pixel panels (warm minimal UI, no heavy glassmorphism) */
+.cozy-panel {
+  background-color: rgba(34, 25, 58, 0.94);
+  border: 2px solid #634d8c;
+  box-shadow:
+    inset 0 2px 0 rgba(251, 242, 220, 0.1),
+    inset 0 -2px 0 rgba(19, 15, 38, 0.55),
+    0 14px 36px rgba(11, 8, 24, 0.45);
+}
+
+.cozy-panel-warm {
+  background-color: rgba(45, 30, 48, 0.94);
+  border: 2px solid #7c5666;
+  box-shadow:
+    inset 0 2px 0 rgba(251, 242, 220, 0.12),
+    inset 0 -2px 0 rgba(24, 15, 26, 0.55),
+    0 10px 28px rgba(11, 8, 24, 0.42);
+}
+
+.cozy-panel-soft {
+  background-color: rgba(29, 21, 50, 0.88);
+  border: 1px solid #4f3d78;
+  box-shadow: inset 0 1px 0 rgba(251, 242, 220, 0.07);
+}
+
+/* Tactile indie-game wooden/brass buttons */
+.pixel-btn-primary {
+  background-color: #f6cf70;
+  color: #24182e;
+  border: 2px solid #fce8a8;
+  box-shadow: 0 3px 0 #a3742d;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.pixel-btn-primary:hover:not(:disabled) {
+  background-color: #fbe090;
+  transform: translateY(-1px);
+}
+
+.pixel-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #a3742d;
+}
+
+.pixel-btn-secondary {
+  background-color: #342657;
+  color: #fbf2dc;
+  border: 2px solid #634d8c;
+  box-shadow: 0 3px 0 #1b1332;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.pixel-btn-secondary:hover:not(:disabled) {
+  background-color: #41306b;
+  border-color: #9e88dc;
+  transform: translateY(-1px);
+}
+
+.pixel-btn-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1b1332;
+}
+
+/* Wooden signpost label anchored to interactive world objects */
+.world-signpost {
+  background-color: rgba(43, 28, 42, 0.94);
+  border: 2px solid #a98170;
+  color: #fbf2dc;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 242, 220, 0.2),
+    0 4px 14px rgba(10, 7, 20, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.world-hotspot:hover .world-signpost,
+.world-hotspot:focus-visible .world-signpost {
+  background-color: rgba(59, 39, 56, 0.98);
+  border-color: #f6cf70;
+  transform: translateY(-3px);
+}
+
+.world-hotspot .hotspot-aura {
+  opacity: 0.45;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.world-hotspot:hover .hotspot-aura,
+.world-hotspot:focus-visible .hotspot-aura {
+  opacity: 0.95;
+}
+
+/* Gentle indie-game idle animations (compositor-only) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.38; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes driftSlow {
+  0%, 100% { transform: translateX(-5px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(2px); }
+  35% { opacity: 0.55; transform: translateY(-2px); }
+  100% { opacity: 0; transform: translateY(-9px); }
+}
+
+@keyframes fireflyFloat {
+  0%, 100% { opacity: 0.22; transform: translate(0px, 0px); }
+  50% { opacity: 0.95; transform: translate(3px, -5px); }
+}
+
+@keyframes lampBreathe {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.82; }
+}
+
+@keyframes catTailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes sceneFadeIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes noteDropIntoJar {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -140px) scale(0.92) rotate(-14deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -95px) scale(0.98) rotate(10deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-48%, -8px) scale(0.85) rotate(-8deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 54px) scale(0.76) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 72px) scale(0.68) rotate(0deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: driftSlow 18s ease-in-out infinite;
+}
+
+.animate-steam {
+  animation: steamRise 3.2s ease-out infinite;
+}
+
+.animate-firefly {
+  animation: fireflyFloat 5.5s ease-in-out infinite;
+}
+
+.animate-lamp {
+  animation: lampBreathe 4.2s ease-in-out infinite;
+}
+
+.animate-cat-tail {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: catTailWag 3.6s ease-in-out infinite;
+}
+
+.animate-scene-enter {
+  animation: sceneFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-note-drop {
+  animation: noteDropIntoJar 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Reduced motion support (OS preference + user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-float-slow,
+  .animate-drift-slow,
+  .animate-steam,
+  .animate-firefly,
+  .animate-lamp,
+  .animate-cat-tail,
+  .animate-scene-enter,
+  .animate-note-drop {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.reduce-motion .animate-twinkle,
+.reduce-motion .animate-float-slow,
+.reduce-motion .animate-drift-slow,
+.reduce-motion .animate-steam,
+.reduce-motion .animate-firefly,
+.reduce-motion .animate-lamp,
+.reduce-motion .animate-cat-tail,
+.reduce-motion .animate-scene-enter,
+.reduce-motion .animate-note-drop {
+  animation: none !important;
+}
+
+.reduce-motion * {
+  transition-duration: 0.01ms !important;
+}
+
+/* Clean custom range slider styled like a tiny brass knob */
+input[type="range"].pause-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #44336e;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+input[type="range"].pause-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 15px;
+  border-radius: 2px;
+  background: #f6cf70;
+  border: 2px solid #2b1c2a;
+  cursor: pointer;
+}
+
+input[type="range"].pause-slider::-moz-range-thumb {
+  width: 13px;
+  height: 15px;
+  border-radius: 2px;
+  background: #f6cf70;
+  border: 2px solid #2b1c2a;
+  cursor: pointer;
+}
+
+/* Subtle twilight scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16112d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #493878;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #614b99;
+}
