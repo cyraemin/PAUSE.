@@ -24,7 +24,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor and OS files
+# Editor, workspace, and OS files
+.aistudio/
 .DS_Store
 Thumbs.db
 .vscode/

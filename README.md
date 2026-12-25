@@ -4,7 +4,9 @@
 
 A cozy, pixel-art nighttime sanctuary built to help university students take short, pressure-free breaks from everyday stress and mental fatigue through gentle breathing, creative play, and private gratitude notes.
 
-![Status: Prototype](https://img.shields.io/badge/status-functional%20prototype-f6cf70?style=flat-square&labelColor=291f4f)
+**Live App:** [https://pause-studio-3534.ai.studio](https://pause-studio-3534.ai.studio)
+
+![Status: Live](https://img.shields.io/badge/status-live-f6cf70?style=flat-square&labelColor=291f4f)
 ![React 19](https://img.shields.io/badge/React-19-8ec5eb?style=flat-square&labelColor=291f4f)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5%2B-cbbcf6?style=flat-square&labelColor=291f4f)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-e8a2be?style=flat-square&labelColor=291f4f)
@@ -12,7 +14,7 @@ A cozy, pixel-art nighttime sanctuary built to help university students take sho
 
 > **Important boundary:** PAUSE. is a casual wellbeing and creative break space—**not** a clinical mental health tool. It does not diagnose, track symptoms, offer therapy, or replace professional support.
 
-*Live deployment link and screenshots are not included yet. Add them here once you publish your own repository and deployment.*
+*Last published: December 25, 2026.*
 
 ### Table of Contents
 
@@ -43,6 +45,7 @@ A cozy, pixel-art nighttime sanctuary built to help university students take sho
 
 - **Name:** PAUSE.
 - **Tagline:** A little corner of calm in a busy world.
+- **Live URL:** [https://pause-studio-3534.ai.studio](https://pause-studio-3534.ai.studio)
 - **Concept:** A single cozy **Rooftop Conservatory** overlooking a peach-and-lavender evening sky, housing three interactive scenes—a glowing wishing star, a lamp-lit art desk, and a moonlit gratitude jar.
 
 ---
@@ -356,6 +359,8 @@ Because PAUSE. uses an Express backend (`server.ts`) to keep `GEMINI_API_KEY` se
    - `PORT` *(set automatically by most platforms; defaults to `3000`)*
    - `APP_URL` *(optional hosted URL)*
 4. After deployment, verify `GET /` loads the sanctuary and `GET /api/health` returns `{"ok":true,"aiConfigured":true}` (or `false` if running in offline fallback mode).
+
+> **Live deployment:** [https://pause-studio-3534.ai.studio](https://pause-studio-3534.ai.studio) *(published December 25, 2026)*. API keys are stored exclusively in server-side environment secrets and never included in this repository.
 
 ---
 
